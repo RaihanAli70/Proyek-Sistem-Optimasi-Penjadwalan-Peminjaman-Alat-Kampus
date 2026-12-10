@@ -169,5 +169,5 @@ Pengujian utama dijalankan menggunakan 7 data simulasi peminjaman **Kamera** dan
    ```
 3. Jalankan skrip utama untuk melihat simulasi dataset dan seluruh hasil pengujian otomatis:
    ```bash
-   python optimasi_peminjaman_alat.py
+   python activity_selection_scheduler.py
    ```

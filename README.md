@@ -8,8 +8,7 @@
 ![Time Complexity](https://img.shields.io/badge/Time_Complexity-O(n_log_n)-FF6D00?style=for-the-badge)
 ![Space Complexity](https://img.shields.io/badge/Space_Complexity-O(n)-2979FF?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Test_Cases-7%2F7_PASSED-success?style=for-the-badge)
-
-**Proyek Ujian Akhir Semester (UAS) — INF203 Desain dan Analisis Algoritma**  
+  
 Program Studi Informatika — Universitas Pembangunan Jaya (2025/2026)  
 Dosen Pengampu: **Riny Nurhajati, S.T., M.T.I.**
 

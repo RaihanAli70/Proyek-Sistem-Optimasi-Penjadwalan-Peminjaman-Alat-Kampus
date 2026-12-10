@@ -23,7 +23,7 @@ Dosen Pengampu: **Riny Nurhajati, S.T., M.T.I.**
 | No | Nama Lengkap | NIM | Peran & Kontribusi Utama |
 | :---: | :--- | :---: | :--- |
 | **1** | **Bayu Aji Dimas Prasetyo** | `2025071001` | Implementasi kode Python (*debugging* & validasi), eksekusi skenario uji (`TC01–TC07`), penyusunan naskah ilmiah JITUS, dan dokumentasi GitHub. |
-| **2** | **Raihan Ali** | `2025071012` | Analisis studi kasus & pemodelan data, perancangan algoritma *Merge Sort* & *Activity Selection*, analisis kompleksitas, serta penyusunan publikasi. |
+| **2** | **Raihan Ali Kharisma Sukarno** | `2025071012` | Analisis studi kasus & pemodelan data, perancangan algoritma *Merge Sort* & *Activity Selection*, analisis kompleksitas, serta penyusunan publikasi. |
 
 ---
 

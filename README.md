@@ -12,7 +12,7 @@
 Program Studi Informatika — Universitas Pembangunan Jaya (2025/2026)  
 Dosen Pengampu: **Riny Nurhajati, S.T., M.T.I.**
 
-[📄 Naskah Ilmiah (JITUS)](./Naskah_Ilmiah_JITUS_INF203_Bayu_Ali.docx) • [💻 Source Code Python](./activity_selection_scheduler.py) • [✍️ Artikel Medium](https://medium.com/@alikharisma70/mengoptimalkan-peminjaman-inventaris-kampus-dengan-algoritma-greedy-dan-merge-sort-6d907c3e394b) • [💼 Portofolio LinkedIn](#)
+[📄 Naskah Ilmiah (JITUS)](#) • [💻 Source Code Python](./activity_selection_scheduler.py) • [✍️ Artikel Medium](https://medium.com/@alikharisma70/mengoptimalkan-peminjaman-inventaris-kampus-dengan-algoritma-greedy-dan-merge-sort-6d907c3e394b) • [💼 Portofolio LinkedIn](#)
 
 </div>
 

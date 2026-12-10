@@ -165,7 +165,7 @@ Pengujian utama dijalankan menggunakan 7 data simulasi peminjaman **Kamera** dan
 2. Unduh atau *clone* repository ini:
    ```bash
    git clone https://github.com/RaihanAli70/Proyek-Sistem-Optimasi-Penjadwalan-Peminjaman-Alat-Kampus.git
-cd Proyek-Sistem-Optimasi-Penjadwalan-Peminjaman-Alat-Kampus
+   cd Proyek-Sistem-Optimasi-Penjadwalan-Peminjaman-Alat-Kampus
    ```
 3. Jalankan skrip utama untuk melihat simulasi dataset dan seluruh hasil pengujian otomatis:
    ```bash

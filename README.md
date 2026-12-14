@@ -1,173 +1,423 @@
-<div align="center">
+# Sistem Optimasi Penjadwalan Peminjaman Alat Kampus
 
-# 📅 Sistem Optimasi Penjadwalan Peminjaman Alat Kampus
-### Berbasis Algoritma *Merge Sort* & *Activity Selection* (Greedy)
+### Berbasis Algoritma Merge Sort, Greedy Activity Selection, Bubble Sort, dan FCFS
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Algorithm](https://img.shields.io/badge/Algorithm-Merge_Sort_%2B_Greedy-00C853?style=for-the-badge)
-![Time Complexity](https://img.shields.io/badge/Time_Complexity-O(n_log_n)-FF6D00?style=for-the-badge)
-![Space Complexity](https://img.shields.io/badge/Space_Complexity-O(n)-2979FF?style=for-the-badge)
-![Status](https://img.shields.io/badge/Test_Cases-7%2F7_PASSED-success?style=for-the-badge)
-  
+![Benchmark](https://img.shields.io/badge/Benchmark-210_Experiments-blue?style=for-the-badge)
+![Test Cases](https://img.shields.io/badge/Test_Cases-7%2F7_PASSED-success?style=for-the-badge)
+
 Program Studi Informatika — Universitas Pembangunan Jaya (2025/2026)  
 Dosen Pengampu: **Riny Nurhajati, S.T., M.T.I.**
 
-[📄 Naskah Ilmiah (JITUS)](#) • [💻 Source Code Python](./activity_selection_scheduler.py) • [✍️ Artikel Medium](https://medium.com/@alikharisma70/mengoptimalkan-peminjaman-inventaris-kampus-dengan-algoritma-greedy-dan-merge-sort-6d907c3e394b) • [💼 Portofolio LinkedIn](#)
-
-</div>
+[Source Code Utama](./src/activity_selection_scheduler.py) • [Artikel Medium](https://medium.com/@alikharisma70/mengoptimalkan-peminjaman-inventaris-kampus-dengan-algoritma-greedy-dan-merge-sort-6d907c3e394b)
 
 ---
 
-## 👥 Tim Pengembang & Pembagian Peran
+## 👥 Tim Pengembang dan Pembagian Peran
 
-| No | Nama Lengkap | NIM | Peran & Kontribusi Utama |
+| No | Nama Lengkap | NIM | Peran dan Kontribusi Utama |
 | :---: | :--- | :---: | :--- |
-| **1** | **Bayu Aji Dimas Prasetyo** | `2025071001` | Implementasi kode Python (*debugging* & validasi), eksekusi skenario uji (`TC01–TC07`), penyusunan naskah ilmiah JITUS, dan dokumentasi GitHub. |
-| **2** | **Raihan Ali Kharisma Sukarno** | `2025071012` | Analisis studi kasus & pemodelan data, perancangan algoritma *Merge Sort* & *Activity Selection*, analisis kompleksitas, serta penyusunan publikasi. |
+| 1 | Bayu Aji Dimas Prasetyo | `2025071001` | Implementasi kode Python, debugging, validasi, pengujian, penyusunan naskah ilmiah, dan dokumentasi proyek. |
+| 2 | Raihan Ali Kharisma Sukarno | `2025071012` | Analisis studi kasus, pemodelan data, perancangan algoritma, analisis kompleksitas, dan publikasi proyek. |
 
 ---
 
-## 📌 1. Analisis Kasus & Pemilihan Algoritma (D01–D03)
+## 1. Analisis Kasus dan Pemilihan Algoritma
 
-### 🎯 Latar Belakang & Problem Statement
-Unit Sarana & Prasarana (Sarpras) maupun Laboratorium Program Studi Informatika memiliki alat inventaris terbatas (seperti **Kamera DSLR** dan **Proyektor**) yang sering diperebutkan oleh mahasiswa dan organisasi kampus di hari yang sama dengan jam yang saling bertabrakan. 
+### Latar Belakang
 
-> **Problem Statement:** Bagaimana menentukan kombinasi jadwal peminjaman yang disetujui dari sekumpulan $n$ pengajuan yang saling beririsan pada barang yang sama, sehingga **jumlah peminjam yang terlayani menjadi maksimal** tanpa terjadi konflik jadwal?
+Unit Sarana dan Prasarana (Sarpras) maupun Laboratorium Program Studi Informatika memiliki alat inventaris terbatas, seperti kamera, proyektor, mikrofon, dan perangkat lainnya. Alat-alat tersebut sering diajukan untuk dipinjam oleh mahasiswa atau organisasi kampus pada waktu yang bersamaan.
 
-### ⚙️ Spesifikasi & Batasan Sistem
-* **Input:** Daftar pengajuan peminjaman berisi `ID`, `Nama Peminjam`, `Jenis Barang`, `Waktu Mulai`, dan `Waktu Selesai` (skala operasional `00.00 – 24.00`).
-* **Output:** Daftar peminjaman diterima (optimal), daftar ditolak beserta alasannya, ringkasan per jenis barang, dan total peminjaman yang berhasil dijadwalkan.
-* **Batasan:** Satu unit barang hanya bisa dipakai oleh satu peminjam dalam satu waktu (`mulai_baru >= selesai_sebelumnya`), sedangkan barang berbeda dapat dipinjam secara bersamaan.
+Permasalahan muncul ketika beberapa pengajuan memiliki jadwal yang saling bertabrakan. Oleh karena itu, diperlukan sistem yang dapat menentukan jadwal peminjaman yang diterima tanpa menimbulkan konflik penggunaan barang.
 
-### 🧠 Matriks Pemilihan Algoritma (D02)
+### Problem Statement
 
-| Sub-Masalah | Algoritma Terpilih | Fungsi dalam Solusi | Alternatif | Alasan Pemilihan |
-| :--- | :--- | :--- | :--- | :--- |
-| **Pengurutan Jadwal** | **Merge Sort** *(Divide & Conquer)* | Mengurutkan seluruh pengajuan berdasarkan waktu selesai dari paling awal ke paling akhir. | *Quick Sort / Bubble Sort* | Menjamin kompleksitas waktu stabil $O(n \log n)$ pada semua kasus (*best, average, worst*) tanpa bergantung pada kondisi awal data. |
-| **Seleksi Jadwal Optimal** | **Activity Selection** *(Greedy)* | Memilih kombinasi jadwal terbanyak yang tidak bentrok dengan selalu mengambil jadwal yang selesai paling cepat. | *Brute Force* $O(2^n)$ | Memiliki sifat *greedy-choice property* (selesai paling cepat = sisa waktu terluas bagi peminjam berikutnya) dengan waktu linear $O(n)$ setelah diurutkan. |
+Bagaimana menentukan kombinasi jadwal peminjaman yang dapat diterima secara maksimal dari sekumpulan pengajuan yang saling beririsan pada barang yang sama?
+
+### Spesifikasi Sistem
+
+- **Input:** Daftar pengajuan berisi ID, nama peminjam, jenis barang, waktu mulai, dan waktu selesai.
+- **Output:** Daftar peminjaman diterima, daftar peminjaman ditolak, serta ringkasan hasil penjadwalan.
+- **Batasan:** Satu barang tidak dapat digunakan oleh dua peminjam pada waktu yang bersamaan. Barang berbeda dapat dipinjam secara bersamaan.
+- **Rentang waktu:** 00.00 sampai 24.00.
+
+### Algoritma Utama
+
+| Algoritma | Fungsi | Kompleksitas Waktu |
+| :--- | :--- | :---: |
+| Merge Sort | Mengurutkan pengajuan berdasarkan waktu selesai. | O(n log n) |
+| Greedy Activity Selection | Memilih jadwal yang tidak bertabrakan dengan mengambil aktivitas yang selesai paling awal. | O(n) setelah pengurutan |
+
+Merge Sort dipilih karena memiliki kompleksitas waktu O(n log n) pada kondisi best, average, dan worst case. Greedy Activity Selection digunakan untuk memilih sebanyak mungkin aktivitas yang tidak saling bertabrakan dalam permasalahan penjadwalan interval tanpa bobot prioritas.
 
 ---
 
-## 🔀 2. Arsitektur Alur & Pseudocode (D03)
+## 2. Arsitektur Sistem dan Alur Algoritma
 
-### Flowchart Sistem
-```mermaid
-flowchart TD
-    A([Mulai]) --> B[/Input Daftar Pengajuan Peminjaman/]
-    B --> C{Validasi Data & Jam?}
-    C -- Tidak Valid / Kosong --> D[/Tampilkan Pesan Error & Tolak/]
-    D --> Z([Selesai])
-    C -- Valid --> E[Kelompokkan Pengajuan per Jenis Barang]
-    E --> F[Urutkan Berdasarkan Waktu Selesai via Merge Sort]
-    F --> G[Inisialisasi waktu_terakhir = -1]
-    G --> H{Cek Tiap Pengajuan: mulai >= waktu_terakhir?}
-    H -- Ya --> I[Masukkan ke Daftar Diterima & Update waktu_terakhir]
-    H -- Tidak --> J[Masukkan ke Daftar Ditolak]
-    I --> K{Masih Ada Pengajuan?}
-    J --> K
-    K -- Ya --> H
-    K -- Tidak --> L[/Tampilkan Jadwal Diterima, Ditolak & Total ACC/]
-    L --> Z
-```
+Sistem menjalankan proses penjadwalan melalui tahapan berikut:
 
-<details>
-<summary><b>📜 Klik untuk melihat Pseudocode Lengkap</b></summary>
+1. Menerima daftar pengajuan peminjaman.
+2. Memvalidasi kelengkapan dan format data.
+3. Mengelompokkan pengajuan berdasarkan jenis barang.
+4. Mengurutkan pengajuan berdasarkan waktu selesai menggunakan Merge Sort.
+5. Memilih jadwal menggunakan Greedy Activity Selection.
+6. Menampilkan daftar peminjaman yang diterima dan ditolak.
+
+### Pseudocode
 
 ```text
 START
-  INPUT daftar_peminjaman
-  IF daftar_peminjaman KOSONG THEN
-      PRINT "Data peminjaman kosong."
-      STOP
-  VALIDASI kelengkapan atribut dan rentang waktu (0 <= mulai < selesai <= 24)
-  KELOMPOKKAN peminjaman berdasarkan jenis barang
+    INPUT daftar_peminjaman
 
-  FOR setiap barang DALAM kelompok_barang:
-      data_urut <- MergeSort(daftar_peminjaman_barang, kunci = waktu_selesai)
-      waktu_terakhir <- -1
-      FOR setiap aktivitas DALAM data_urut:
-          IF aktivitas.mulai >= waktu_terakhir THEN
-              TAMBAHKAN aktivitas ke daftar_diterima
-              waktu_terakhir <- aktivitas.selesai
-          ELSE
-              TAMBAHKAN aktivitas ke daftar_ditolak
-          END IF
-      END FOR
-  END FOR
+    VALIDASI data peminjaman
+    KELOMPOKKAN berdasarkan jenis barang
 
-  TAMPILKAN jadwal diterima, jadwal ditolak, dan total diterima
+    FOR setiap barang:
+        data_urut = MergeSort(data_barang)
+        waktu_terakhir = -1
+
+        FOR setiap aktivitas:
+            IF waktu_mulai >= waktu_terakhir:
+                TAMBAHKAN ke daftar diterima
+                waktu_terakhir = waktu_selesai
+            ELSE:
+                TAMBAHKAN ke daftar ditolak
+            END IF
+        END FOR
+    END FOR
+
+    TAMPILKAN hasil penjadwalan
 END
 ```
-</details>
 
 ---
 
-## 📊 3. Dataset Simulasi & Hasil Eksekusi (D04–D05)
+## 3. Dataset Simulasi Utama
 
-Pengujian utama dijalankan menggunakan 7 data simulasi peminjaman **Kamera** dan **Proyektor**:
+Pengujian utama menggunakan tujuh pengajuan peminjaman yang terdiri dari dua jenis barang, yaitu Kamera dan Proyektor.
 
-| ID | Peminjam | Barang | Jam Pengajuan | Keputusan | Keterangan |
-| :---: | :--- | :--- | :---: | :---: | :--- |
-| `P01` | Ali | Kamera | `08.00 – 10.00` | ✅ **Diterima** | Jadwal pertama dengan selesai paling awal |
-| `P02` | Budi | Kamera | `09.00 – 11.00` | ❌ **Ditolak** | Bentrok dengan jadwal P01 (`09.00 < 10.00`) |
-| `P03` | Citra | Kamera | `10.00 – 12.00` | ✅ **Diterima** | Mulai tepat saat P01 selesai (`10.00 >= 10.00`) |
-| `P05` | Eka | Kamera | `11.00 – 13.00` | ❌ **Ditolak** | Bentrok dengan jadwal P03 (`11.00 < 12.00`) |
-| `P04` | Dimas | Kamera | `12.00 – 14.00` | ✅ **Diterima** | Mulai tepat saat P03 selesai (`12.00 >= 12.00`) |
-| `P06` | Fajar | Proyektor | `08.00 – 10.00` | ✅ **Diterima** | Barang berbeda (tidak bentrok dengan kamera) |
-| `P07` | Gina | Proyektor | `10.00 – 12.00` | ✅ **Diterima** | Mulai tepat saat P06 selesai (`10.00 >= 10.00`) |
+| ID | Peminjam | Barang | Jadwal | Keputusan |
+| :---: | :--- | :--- | :---: | :---: |
+| P01 | Ali | Kamera | 08.00–10.00 | Diterima |
+| P02 | Budi | Kamera | 09.00–11.00 | Ditolak |
+| P03 | Citra | Kamera | 10.00–12.00 | Diterima |
+| P04 | Dimas | Kamera | 12.00–14.00 | Diterima |
+| P05 | Eka | Kamera | 11.00–13.00 | Ditolak |
+| P06 | Fajar | Proyektor | 08.00–10.00 | Diterima |
+| P07 | Gina | Proyektor | 10.00–12.00 | Diterima |
 
-> **Hasil Akhir Simulasi:** **5 dari 7 pengajuan** berhasil dijadwalkan secara optimal tanpa satu pun konflik jadwal.
+**Hasil simulasi:** 5 dari 7 pengajuan berhasil dijadwalkan tanpa konflik waktu.
 
----
-
-## 🔍 4. Trace & Analisis Kompleksitas (D06–D07)
-
-### Penelusuran Langkah Kerja (*Trace* Kelompok Kamera)
-1. **Sebelum Merge Sort (berdasarkan jam selesai):** `P01(10)`, `P02(11)`, `P03(12)`, `P04(14)`, `P05(13)`
-2. **Sesudah Merge Sort (menaik):** `P01(10)` $\rightarrow$ `P02(11)` $\rightarrow$ `P03(12)` $\rightarrow$ `P05(13)` $\rightarrow$ `P04(14)`
-3. **Seleksi Greedy:** `P01` masuk (`waktu_terakhir = 10`) $\rightarrow$ `P02` gugur $\rightarrow$ `P03` masuk (`waktu_terakhir = 12`) $\rightarrow$ `P05` gugur $\rightarrow$ `P04` masuk (`waktu_terakhir = 14`).
-
-### Analisis Kompleksitas Asimtotik
-
-| Komponen Algoritma | Kompleksitas Waktu | Kompleksitas Ruang | Penjelasan |
-| :--- | :---: | :---: | :--- |
-| **Merge Sort** | $O(n \log n)$ | $O(n)$ | Membagi list menjadi $\log_2 n$ tingkat rekursi dengan operasi penggabungan linear $O(n)$ di tiap tingkat. |
-| **Activity Selection** | $O(n)$ | $O(n)$ | Melakukan satu kali iterasi linear terhadap daftar yang sudah terurut. |
-| **Total Sistem** | **$O(n \log n)$** | **$O(n)$** | Jauh lebih efisien dibandingkan *Brute Force* yang memakan waktu eksponensial $O(2^n)$. |
-
-**Keterbatasan Solusi:** Model saat ini mengasumsikan seluruh peminjam memiliki bobot prioritas setara (*unweighted interval scheduling*) dan belum terhubung ke basis data persisten secara *real-time*.
+Pengelompokan berdasarkan jenis barang memungkinkan kamera dan proyektor digunakan secara bersamaan karena keduanya merupakan inventaris yang berbeda.
 
 ---
 
-## 🧪 5. Pengujian Fungsional & Debugging (D08)
+## 4. Trace dan Analisis Kompleksitas
 
-### Tabel Hasil Pengujian (`TC01 – TC07`)
+### Trace Kelompok Kamera
 
-| ID Uji | Skenario Pengujian | Expected Result | Actual Result | Status |
-| :---: | :--- | :--- | :--- | :---: |
-| **TC01** | Semua jadwal tidak bertabrakan | Semua permintaan diterima | 2 jadwal (T01, T02) diterima tanpa konflik | **PASS** |
-| **TC02** | Terdapat jadwal bertabrakan (Dataset Utama) | Jadwal optimal terpilih | 5 jadwal diterima, 2 jadwal bentrok ditolak | **PASS** |
-| **TC03** | Waktu mulai sama dengan waktu selesai (`10–10`) | Input ditolak | `Status: Input ditolak (Jam mulai >= jam selesai)` | **PASS** |
-| **TC04** | Data peminjaman kosong (`[]`) | Pesan data kosong | `Status: Data peminjaman kosong.` | **PASS** |
-| **TC05** | Waktu mulai lebih besar dari selesai (`14–12`) | Input ditolak | `Status: Input ditolak (Jam mulai >= jam selesai)` | **PASS** |
-| **TC06** | Barang berbeda pada waktu sama (`09–11`) | Keduanya diterima | Kamera (T05) & Proyektor (T06) keduanya diterima | **PASS** |
-| **TC07** | Waktu selesai melebihi batas 24 jam (`22–25`) | Input ditolak | `Status: Input ditolak (Jam di luar batas 0-24)` | **PASS** |
+Urutan awal berdasarkan waktu selesai:
 
-### 🛠️ Dokumentasi Perbaikan Bug (*Debugging Log*)
-1. **Bug #1 — `AttributeError` saat Pengelompokan Barang:** Penggunaan struktur data *tuple* `()` pada `kelompok_barang.setdefault(barang, ())` menyebabkan error karena *tuple* bersifat *immutable* (tidak memiliki metode `.append()`). **Solusi:** Diubah menjadi *list* `[]`.
-2. **Bug #2 — Validasi Interval Waktu Tidak Valid:** Sistem awalnya meloloskan jadwal dengan durasi nol (`mulai == selesai`) atau jam terbalik (`mulai > selesai`). **Solusi:** Menambahkan fungsi `validasi()` dengan syarat ketat `0 <= mulai < selesai <= 24`.
+```text
+P01(10), P02(11), P03(12), P04(14), P05(13)
+```
+
+Setelah Merge Sort:
+
+```text
+P01(10) → P02(11) → P03(12) → P05(13) → P04(14)
+```
+
+Proses seleksi Greedy:
+
+```text
+P01 diterima
+P02 ditolak
+P03 diterima
+P05 ditolak
+P04 diterima
+```
+
+Hasil akhir kelompok Kamera adalah tiga jadwal diterima dan dua jadwal ditolak.
+
+### Analisis Kompleksitas
+
+| Komponen | Kompleksitas Waktu | Kompleksitas Ruang |
+| :--- | :---: | :---: |
+| Merge Sort | O(n log n) | O(n) |
+| Greedy Activity Selection | O(n) | O(n) |
+| Total Sistem | O(n log n) | O(n) |
+
+Kompleksitas total didominasi oleh proses pengurutan menggunakan Merge Sort.
 
 ---
 
-## 🚀 6. Cara Menjalankan Program (Reproducibility)
+## 5. Pengujian Fungsional dan Validasi
 
-1. Pastikan **Python 3.x** sudah terinstal (atau buka langsung melalui **Google Colab**).
-2. Unduh atau *clone* repository ini:
-   ```bash
-   git clone https://github.com/RaihanAli70/Proyek-Sistem-Optimasi-Penjadwalan-Peminjaman-Alat-Kampus.git
-   cd Proyek-Sistem-Optimasi-Penjadwalan-Peminjaman-Alat-Kampus
-   ```
-3. Jalankan skrip utama untuk melihat simulasi dataset dan seluruh hasil pengujian otomatis:
-   ```bash
-   python activity_selection_scheduler.py
-   ```
+Pengujian fungsional awal dilakukan menggunakan tujuh test case.
+
+| ID | Skenario | Hasil |
+| :---: | :--- | :---: |
+| TC01 | Semua jadwal tidak bertabrakan | PASS |
+| TC02 | Jadwal memiliki konflik | PASS |
+| TC03 | Waktu mulai sama dengan waktu selesai | PASS |
+| TC04 | Data peminjaman kosong | PASS |
+| TC05 | Waktu mulai lebih besar dari waktu selesai | PASS |
+| TC06 | Barang berbeda pada waktu yang sama | PASS |
+| TC07 | Waktu selesai melebihi batas 24 jam | PASS |
+
+**Hasil pengujian fungsional: 7/7 PASS.**
+
+Selain pengujian tersebut, pengujian otomatis pada notebook utama juga telah berhasil dijalankan dengan hasil 12/12 pengujian lulus.
+
+### Pengujian Tambahan
+
+Untuk mendukung eksperimen perbandingan algoritma, dibuat pengujian tambahan pada tiga implementasi:
+
+- Merge Sort
+- Bubble Sort
+- First Come First Served (FCFS)
+
+Pengujian dijalankan menggunakan:
+
+```bash
+python -m pytest tests/test_scheduler.py -v
+```
+
+Hasil pengujian:
+
+```text
+test_merge_sort PASSED
+test_bubble_sort PASSED
+test_fcfs PASSED
+
+3 passed
+```
+
+Pengujian tambahan ini merupakan pengujian terpisah dari pengujian awal pada notebook utama.
+
+---
+
+## 6. Implementasi Algoritma Pembanding
+
+Selain algoritma utama Merge Sort dan Greedy Activity Selection, proyek ini menambahkan dua metode pembanding.
+
+### Bubble Sort + Greedy Activity Selection
+
+Bubble Sort digunakan untuk mengurutkan pengajuan berdasarkan waktu selesai. Setelah pengurutan, data diproses menggunakan prosedur Greedy Activity Selection yang sama dengan algoritma utama.
+
+Tujuan implementasi ini adalah membandingkan pengaruh algoritma pengurutan terhadap waktu eksekusi dan hasil seleksi jadwal.
+
+### First Come First Served (FCFS)
+
+FCFS memproses pengajuan berdasarkan urutan kedatangan. Pengajuan diterima apabila tidak bertabrakan dengan jadwal yang sudah diterima sebelumnya.
+
+FCFS digunakan sebagai metode pembanding yang memiliki strategi penjadwalan berbeda dari Greedy Activity Selection.
+
+---
+
+## 7. Dataset Generator
+
+Untuk menghasilkan data eksperimen dalam jumlah lebih besar, dibuat program generator dataset pada:
+
+```text
+datasets/generator.py
+```
+
+Generator menghasilkan data peminjaman secara otomatis dengan atribut:
+
+- ID pengajuan.
+- Nama peminjam.
+- Jenis barang.
+- Waktu mulai.
+- Waktu selesai.
+
+Dataset dibuat menggunakan seed agar proses pembangkitan data dapat direproduksi.
+
+Contoh menjalankan generator:
+
+```bash
+python datasets/generator.py
+```
+
+---
+
+## 8. Benchmark dan Eksperimen
+
+Eksperimen dilakukan untuk membandingkan waktu eksekusi dan hasil penjadwalan dari tiga metode:
+
+1. Merge Sort + Greedy Activity Selection.
+2. Bubble Sort + Greedy Activity Selection.
+3. First Come First Served (FCFS).
+
+### Ukuran Dataset
+
+| Ukuran Dataset | Jumlah Pengulangan |
+| :---: | :---: |
+| 10 | 30 |
+| 50 | 30 |
+| 100 | 30 |
+| 250 | 30 |
+| 500 | 30 |
+| 750 | 30 |
+| 1000 | 30 |
+
+Total eksperimen yang dilakukan adalah **210 pengulangan**.
+
+Setiap pengulangan menggunakan dataset yang sama untuk ketiga metode agar perbandingan dilakukan pada input yang setara.
+
+### Metode Pengukuran
+
+Pengukuran waktu eksekusi menggunakan fungsi `time.perf_counter()` dari Python.
+
+Pengukuran mencakup proses pengelompokan berdasarkan jenis barang dan proses penjadwalan masing-masing metode. Pada Merge Sort dan Bubble Sort, pengukuran mencakup pengurutan serta seleksi Greedy. Pada FCFS, pengukuran mencakup proses seleksi berdasarkan urutan pengajuan.
+
+Dengan demikian, hasil benchmark merupakan perbandingan waktu proses keseluruhan metode penjadwalan, bukan hanya waktu pengurutan.
+
+### File Benchmark
+
+Script benchmark:
+
+```text
+experiments/benchmark.py
+```
+
+Hasil eksperimen:
+
+```text
+results/benchmark_results.csv
+```
+
+CSV menyimpan ukuran dataset, nomor pengulangan, seed, waktu eksekusi, serta jumlah pengajuan diterima dan ditolak untuk setiap metode.
+
+---
+
+## 9. Visualisasi Hasil Benchmark
+
+Hasil benchmark divisualisasikan menggunakan Matplotlib. Terdapat tiga grafik yang dihasilkan.
+
+### Perbandingan Waktu Eksekusi
+
+![Perbandingan Waktu Eksekusi](./figures/perbandingan_waktu.png)
+
+Grafik menunjukkan perubahan waktu eksekusi ketiga metode seiring bertambahnya ukuran dataset. Pada pengujian ini, Bubble Sort menunjukkan peningkatan waktu yang lebih besar pada dataset berukuran besar dibandingkan Merge Sort. FCFS memiliki waktu eksekusi paling rendah dalam eksperimen ini.
+
+### Perbandingan Jumlah Peminjaman Diterima
+
+![Perbandingan Jumlah Peminjaman](./figures/perbandingan_peminjaman.png)
+
+Merge Sort + Greedy dan Bubble Sort + Greedy menghasilkan jumlah peminjaman diterima yang sama karena menggunakan strategi seleksi Greedy yang sama. FCFS dapat menghasilkan jumlah penerimaan berbeda karena menggunakan urutan pengajuan berdasarkan kedatangan.
+
+### Persentase Peminjaman Diterima
+
+![Persentase Peminjaman Diterima](./figures/persentase_peminjaman.png)
+
+Grafik menunjukkan persentase pengajuan yang berhasil diterima pada setiap ukuran dataset. Hasil ini digunakan untuk membandingkan tingkat penerimaan dari masing-masing metode.
+
+**Catatan:** Hasil waktu eksekusi dapat berbeda bergantung pada spesifikasi perangkat, kondisi sistem, dan lingkungan Python yang digunakan.
+
+---
+
+## 10. Struktur Repository
+
+Struktur proyek saat ini:
+
+```text
+Proyek-Sistem-Optimasi-Penjadwalan-Peminjaman-Alat-Kampus/
+│
+├── datasets/
+│   └── generator.py
+│
+├── experiments/
+│   ├── benchmark.py
+│   └── plot_results.py
+│
+├── figures/
+│   ├── perbandingan_waktu.png
+│   ├── perbandingan_peminjaman.png
+│   └── persentase_peminjaman.png
+│
+├── results/
+│   ├── README.md
+│   └── benchmark_results.csv
+│
+├── src/
+│   ├── __init__.py
+│   ├── activity_selection_scheduler.py
+│   ├── merge_sort.py
+│   ├── bubble_sort.py
+│   └── fcfs.py
+│
+├── tests/
+│   └── test_scheduler.py
+│
+└── README.md
+```
+
+---
+
+## 11. Cara Menjalankan Program
+
+### Persyaratan
+
+- Python 3.x
+- Matplotlib untuk visualisasi benchmark
+- Pytest untuk pengujian otomatis tambahan
+
+### Instalasi Library
+
+```bash
+python -m pip install matplotlib pytest
+```
+
+### Menjalankan Program Utama
+
+```bash
+python src/activity_selection_scheduler.py
+```
+
+### Menjalankan Dataset Generator
+
+```bash
+python datasets/generator.py
+```
+
+### Menjalankan Benchmark
+
+```bash
+python experiments/benchmark.py
+```
+
+### Membuat Grafik Benchmark
+
+```bash
+python experiments/plot_results.py
+```
+
+### Menjalankan Pengujian Tambahan
+
+```bash
+python -m pytest tests/test_scheduler.py -v
+```
+
+---
+
+## 12. Keterbatasan dan Pengembangan
+
+Sistem saat ini menggunakan pendekatan penjadwalan interval tanpa bobot prioritas. Setiap pengajuan dianggap memiliki tingkat kepentingan yang sama.
+
+Sistem juga masih berjalan sebagai program Python dan belum terhubung dengan basis data persisten secara real-time.
+
+Pengembangan berikutnya dapat mencakup integrasi basis data, sistem autentikasi pengguna, pengelolaan inventaris, serta penambahan prioritas peminjaman berdasarkan kebutuhan operasional kampus.
+
+---
+
+## Penutup
+
+Proyek ini mengimplementasikan algoritma Merge Sort dan Greedy Activity Selection untuk menyelesaikan permasalahan penjadwalan peminjaman alat inventaris kampus.
+
+Melalui implementasi algoritma pembanding, pengujian fungsional, dataset generator, dan benchmark, proyek ini juga mengevaluasi waktu eksekusi serta hasil penerimaan jadwal dari beberapa metode penjadwalan.
+
+Hasil eksperimen diharapkan dapat memberikan gambaran mengenai karakteristik dan perbedaan kinerja masing-masing metode dalam menangani data peminjaman dengan ukuran yang bervariasi.
+

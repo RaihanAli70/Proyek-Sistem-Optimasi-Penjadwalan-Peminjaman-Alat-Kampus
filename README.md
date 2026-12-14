@@ -10,7 +10,7 @@
 Program Studi Informatika — Universitas Pembangunan Jaya (2025/2026)  
 Dosen Pengampu: **Riny Nurhajati, S.T., M.T.I.**
 
-[Source Code Utama](./src/activity_selection_scheduler.py) • [Artikel Medium](https://medium.com/@alikharisma70/mengoptimalkan-peminjaman-inventaris-kampus-dengan-algoritma-greedy-dan-merge-sort-6d907c3e394b)
+[Source Code Utama](./src/activity_selection_scheduler_revisi.py) • [Artikel Medium](https://medium.com/@alikharisma70/mengoptimalkan-peminjaman-inventaris-kampus-dengan-algoritma-greedy-dan-merge-sort-6d907c3e394b)
 
 ---
 

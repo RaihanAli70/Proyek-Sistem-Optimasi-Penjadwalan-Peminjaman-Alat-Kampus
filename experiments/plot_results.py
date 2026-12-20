@@ -28,7 +28,7 @@ metode = {
     "FCFS": "waktu_fcfs"
 }
 
-# Grafik 1: Perbandingan waktu eksekusi
+# Grafik 1: Perbandingan waktu eksekusi (Linear)
 plt.figure(figsize=(10, 6))
 
 for nama, kolom in metode.items():
@@ -47,7 +47,34 @@ plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "perbandingan_waktu.png", dpi=300)
 plt.close()
 
-# Grafik 2: Rata-rata jumlah peminjaman diterima
+
+# Grafik 2: Perbandingan waktu eksekusi (Log-Log)
+plt.figure(figsize=(10, 6))
+
+for nama, kolom in metode.items():
+    rata_rata = [
+        sum(float(row[kolom]) for row in data[ukuran]) / len(data[ukuran])
+        for ukuran in ukuran_dataset
+    ]
+
+    plt.loglog(
+        ukuran_dataset,
+        rata_rata,
+        marker="o",
+        label=nama
+    )
+
+plt.title("Perbandingan Waktu Eksekusi Algoritma (Log-Log)")
+plt.xlabel("Jumlah Data (Skala Log)")
+plt.ylabel("Waktu Eksekusi (detik, Skala Log)")
+plt.legend()
+plt.grid(True, which="both")
+plt.tight_layout()
+plt.savefig(OUTPUT_DIR / "perbandingan_waktu_log.png", dpi=300)
+plt.close()
+
+
+# Grafik 3: Rata-rata jumlah peminjaman diterima
 plt.figure(figsize=(10, 6))
 
 kolom_diterima = {
@@ -72,7 +99,8 @@ plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "perbandingan_peminjaman.png", dpi=300)
 plt.close()
 
-# Grafik 3: Persentase peminjaman diterima
+
+# Grafik 4: Persentase peminjaman diterima
 plt.figure(figsize=(10, 6))
 
 for nama, kolom in kolom_diterima.items():
@@ -93,6 +121,7 @@ plt.grid(True)
 plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "persentase_peminjaman.png", dpi=300)
 plt.close()
+
 
 print("Semua grafik berhasil dibuat!")
 print("Lokasi penyimpanan:", OUTPUT_DIR)
